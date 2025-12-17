@@ -15,9 +15,12 @@ class Settings(BaseSettings):
     # Application
     APP_NAME: str = "FastAPI XPE"
     APP_VERSION: str = "1.0.0"
+    APP_DESCRIPTION: str = "API REST com CRUD de Clientes, Produtos e Pedidos"
     DEBUG: bool = True
     ENVIRONMENT: str = "development"
 
+    API_V1_PREFIX: str = "/api/v1"
+    
     # Database
     DATABASE_URL: str = "sqlite+aiosqlite:///./database.db"
     TEST_DATABASE_URL: str = "sqlite+aiosqlite:///./test_database.db"

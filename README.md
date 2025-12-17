@@ -52,7 +52,7 @@ Request → Router (API) → Service (Business Logic) → Repository (Data Acces
 
 ### Pré-requisitos
 
-- Python 3.11+
+- Python 3.13+
 - uv (gerenciador de pacotes)
 
 ### Setup
@@ -65,8 +65,8 @@ cd fastapi-xpe
 
 2. Instale as dependências:
 ```bash
+source .venv/bin/activate
 uv sync
-uv add aiosqlite
 ```
 
 3. Configure as variáveis de ambiente (opcional):
@@ -75,12 +75,17 @@ cp .env.example .env
 # Edite o arquivo .env se necessário (o SQLite já vem configurado por padrão)
 ```
 
-4. Execute as migrações:
+4. Crie a primeira migração:
+```bash
+uv run alembic revision --autogenerate -m "Initial migration"
+```
+
+5. Execute as migrações:
 ```bash
 uv run alembic upgrade head
 ```
 
-5. Inicie o servidor de desenvolvimento:
+6. Inicie o servidor de desenvolvimento:
 ```bash
 uv run fastapi dev app/main.py
 ```
