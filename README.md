@@ -85,7 +85,30 @@ uv run fastapi dev app/main.py
 
 A API estará disponível em `http://localhost:8000`
 
-### 🔄 Comandos Úteis para o Dia a Dia
+## 🐳 Docker
+
+### Executar com Docker Compose (Recomendado)
+
+#### Ambiente de Desenvolvimento (com Hot Reload)
+
+```bash
+# Iniciar em modo desenvolvimento
+docker compose -f docker-compose.dev.yaml up
+
+# Em modo detached
+docker compose -f docker-compose.dev.yaml up -d
+
+# Ver logs em tempo real
+docker compose -f docker-compose.dev.yal logs -f api
+```
+
+### Acessar a Aplicação
+
+Após iniciar com Docker, acesse:
+
+- **API**: http://localhost:8000
+- **Documentação Interativa (Swagger)**: http://localhost:8000/docs
+- **Health Check**: http://localhost:8000/health
 
 ## 📚 Documentação da API
 

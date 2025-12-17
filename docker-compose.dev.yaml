@@ -1,0 +1,25 @@
+# Docker Compose para desenvolvimento
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      # Hot reload em desenvolvimento
+      - ./app:/app/app
+      - db-data:/app/data
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:////app/data/database.db
+      - ENVIRONMENT=development
+      - LOG_LEVEL=debug
+      - RELOAD=true
+    command: >
+      sh -c "alembic upgrade head &&
+             fastapi dev app/main.py --host 0.0.0.0 --port 8000"
+    restart: unless-stopped
+
+volumes:
+  db-data:
+    driver: local
