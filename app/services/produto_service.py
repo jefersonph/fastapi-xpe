@@ -1,4 +1,4 @@
-"""Produto business logic service."""
+"""Serviço de lógica de negócio para Produto."""
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.exceptions import AlreadyExistsException, NotFoundException
@@ -8,31 +8,31 @@ from app.schemas.produto import ProdutoCreate, ProdutoUpdate
 
 
 class ProdutoService:
-    """Service for Produto business logic."""
+    """Serviço de lógica de negócio para Produto."""
 
     def __init__(self, db: AsyncSession):
         self.repository = ProdutoRepository(db)
 
     async def get_produto(self, produto_id: int) -> Produto:
-        """Get produto by ID."""
+        """Busca produto por ID."""
         produto = await self.repository.get_by_id(produto_id)
         if not produto:
             raise NotFoundException("Produto", produto_id)
         return produto
 
     async def list_produtos(self, skip: int = 0, limit: int = 100) -> list[Produto]:
-        """List all produtos with pagination."""
+        """Lista todos os produtos com paginação."""
         return await self.repository.get_all(skip=skip, limit=limit)
 
     async def search_produtos(
         self, name: str, skip: int = 0, limit: int = 100
     ) -> list[Produto]:
-        """Search produtos by name."""
+        """Busca produtos por nome."""
         return await self.repository.search_by_name(name, skip=skip, limit=limit)
 
     async def create_produto(self, produto_in: ProdutoCreate) -> Produto:
-        """Create a new produto."""
-        # Check if SKU already exists
+        """Cria um novo produto."""
+        # Verifica se SKU já existe
         existing_produto = await self.repository.get_by_sku(produto_in.sku)
         if existing_produto:
             raise AlreadyExistsException("Produto", "sku", produto_in.sku)
@@ -42,7 +42,7 @@ class ProdutoService:
     async def update_produto(
         self, produto_id: int, produto_in: ProdutoUpdate
     ) -> Produto:
-        """Update an existing produto."""
+        """Atualiza um produto existente."""
         produto = await self.get_produto(produto_id)
 
         return await self.repository.update(
@@ -50,6 +50,6 @@ class ProdutoService:
         )
 
     async def delete_produto(self, produto_id: int) -> None:
-        """Delete a produto."""
+        """Deleta um produto."""
         produto = await self.get_produto(produto_id)
         await self.repository.delete(produto)

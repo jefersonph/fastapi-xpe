@@ -4,9 +4,9 @@ API REST desenvolvida com FastAPI seguindo padrão MVC e boas práticas de desen
 
 ## 🚀 Funcionalidades
 
-- **CRUD de Clientes**: Gerenciamento completo de clientes
-- **CRUD de Produtos**: Controle de produtos com gestão de estoque
-- **CRUD de Pedidos**: Sistema de pedidos com controle de estoque automático
+- **CRUD de Clientes**: Gerenciamento clientes
+- **CRUD de Produtos**: Controle de produtos
+- **CRUD de Pedidos**: Controle de pedidos
 
 ## 🏗️ Arquitetura
 
@@ -53,49 +53,43 @@ Request → Router (API) → Service (Business Logic) → Repository (Data Acces
 ### Pré-requisitos
 
 - Python 3.13+
-- uv (gerenciador de pacotes)
+- [uv](https://docs.astral.sh/uv/) (gerenciador de pacotes Python)
 
-### Setup
+### Setup Completo (Passo a Passo)
 
-1. Clone o repositório:
+1. **Clone o repositório**:
 ```bash
 git clone <repository-url>
 cd fastapi-xpe
 ```
 
-2. Instale as dependências:
+2. **Configure o ambiente virtual com uv** (automático):
 ```bash
-source .venv/bin/activate
+# O uv cria automaticamente o virtualenv na primeira vez
 uv sync
 ```
 
-3. Configure as variáveis de ambiente (opcional):
+3. **Crie a estrutura do banco de dados**:
 ```bash
-cp .env.example .env
-# Edite o arquivo .env se necessário (o SQLite já vem configurado por padrão)
-```
-
-4. Crie a primeira migração:
-```bash
+# Gera a primeira migração baseada nos models
 uv run alembic revision --autogenerate -m "Initial migration"
-```
 
-5. Execute as migrações:
-```bash
+# Aplica as migrações no banco de dados
 uv run alembic upgrade head
 ```
 
-6. Inicie o servidor de desenvolvimento:
+4. **Inicie o servidor de desenvolvimento**:
 ```bash
 uv run fastapi dev app/main.py
 ```
 
 A API estará disponível em `http://localhost:8000`
 
+### 🔄 Comandos Úteis para o Dia a Dia
+
 ## 📚 Documentação da API
 
 - **Swagger UI**: http://localhost:8000/docs
-- **ReDoc**: http://localhost:8000/redoc
 
 ## 🔍 Endpoints Principais
 
@@ -119,12 +113,6 @@ A API estará disponível em `http://localhost:8000`
 - `POST /api/v1/pedidos` - Criar pedido
 - `PUT /api/v1/pedidos/{id}` - Atualizar pedido
 - `DELETE /api/v1/pedidos/{id}` - Deletar pedido
-
-## 🧪 Testes
-
-```bash
-uv run pytest
-```
 
 ## 📝 Estrutura de Dados
 
@@ -158,14 +146,6 @@ uv run pytest
   "quantidade": 2
 }
 ```
-
-## 🤝 Contribuindo
-
-1. Fork o projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/nova-feature`)
-3. Commit suas mudanças (`git commit -m 'Adiciona nova feature'`)
-4. Push para a branch (`git push origin feature/nova-feature`)
-5. Abra um Pull Request
 
 ## 📄 Licença
 

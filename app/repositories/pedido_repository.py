@@ -1,4 +1,4 @@
-"""Pedido repository for database operations."""
+"""Repositório de Pedido para operações no banco de dados."""
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -8,13 +8,13 @@ from app.repositories.base_repository import BaseRepository
 
 
 class PedidoRepository(BaseRepository[Pedido]):
-    """Repository for Pedido operations."""
+    """Repositório de operações para Pedido."""
 
     def __init__(self, db: AsyncSession):
         super().__init__(Pedido, db)
 
     async def get_by_id(self, id: int) -> Pedido | None:
-        """Get pedido by ID with cliente relationship loaded."""
+        """Busca pedido por ID com relacionamento de cliente carregado."""
         result = await self.db.execute(
             select(Pedido)
             .options(selectinload(Pedido.cliente))
@@ -23,7 +23,7 @@ class PedidoRepository(BaseRepository[Pedido]):
         return result.scalar_one_or_none()
 
     async def get_by_numero(self, numero: str) -> Pedido | None:
-        """Get pedido by numero."""
+        """Busca pedido por número."""
         result = await self.db.execute(
             select(Pedido)
             .options(selectinload(Pedido.cliente))
@@ -34,7 +34,7 @@ class PedidoRepository(BaseRepository[Pedido]):
     async def get_by_cliente(
         self, cliente_id: int, skip: int = 0, limit: int = 100
     ) -> list[Pedido]:
-        """Get all pedidos for a cliente."""
+        """Busca todos os pedidos de um cliente."""
         result = await self.db.execute(
             select(Pedido)
             .options(selectinload(Pedido.cliente))
@@ -47,7 +47,7 @@ class PedidoRepository(BaseRepository[Pedido]):
     async def get_by_status(
         self, status: StatusPedido, skip: int = 0, limit: int = 100
     ) -> list[Pedido]:
-        """Get pedidos by status."""
+        """Busca pedidos por status."""
         result = await self.db.execute(
             select(Pedido)
             .options(selectinload(Pedido.cliente))

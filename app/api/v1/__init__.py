@@ -1,4 +1,4 @@
-"""API v1 routes."""
+"""Rotas da API v1."""
 from fastapi import APIRouter
 
 from app.api.v1 import clientes, pedidos, produtos

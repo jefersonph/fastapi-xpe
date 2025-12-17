@@ -1,1 +1,1 @@
-"""Core application configuration and utilities."""
+"""Configuração principal da aplicação e utilitários."""

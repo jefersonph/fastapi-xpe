@@ -1,4 +1,4 @@
-"""Cliente API endpoints."""
+"""Endpoints da API de Cliente."""
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -16,14 +16,14 @@ async def list_clientes(
     limit: int = Query(100, ge=1, le=100),
     db: AsyncSession = Depends(get_db),
 ):
-    """List all clientes with pagination."""
+    """Lista todos os clientes com paginação."""
     service = ClienteService(db)
     return await service.list_clientes(skip=skip, limit=limit)
 
 
 @router.get("/{cliente_id}", response_model=ClienteRead)
 async def get_cliente(cliente_id: int, db: AsyncSession = Depends(get_db)):
-    """Get a specific cliente by ID."""
+    """Busca um cliente específico por ID."""
     service = ClienteService(db)
     try:
         return await service.get_cliente(cliente_id)
@@ -35,7 +35,7 @@ async def get_cliente(cliente_id: int, db: AsyncSession = Depends(get_db)):
 async def create_cliente(
     cliente_in: ClienteCreate, db: AsyncSession = Depends(get_db)
 ):
-    """Create a new cliente."""
+    """Cria um novo cliente."""
     service = ClienteService(db)
     try:
         return await service.create_cliente(cliente_in)
@@ -47,7 +47,7 @@ async def create_cliente(
 async def update_cliente(
     cliente_id: int, cliente_in: ClienteUpdate, db: AsyncSession = Depends(get_db)
 ):
-    """Update an existing cliente."""
+    """Atualiza um cliente existente."""
     service = ClienteService(db)
     try:
         return await service.update_cliente(cliente_id, cliente_in)
@@ -59,7 +59,7 @@ async def update_cliente(
 
 @router.delete("/{cliente_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_cliente(cliente_id: int, db: AsyncSession = Depends(get_db)):
-    """Delete a cliente."""
+    """Deleta um cliente."""
     service = ClienteService(db)
     try:
         await service.delete_cliente(cliente_id)

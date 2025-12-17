@@ -1,4 +1,4 @@
-"""Pedido database model."""
+"""Modelo de banco de dados de Pedido."""
 from datetime import datetime
 from decimal import Decimal
 from enum import Enum as PyEnum
@@ -51,7 +51,7 @@ class Pedido(Base):
         DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False
     )
 
-    # Relationships
+    # Relacionamentos
     cliente: Mapped["Cliente"] = relationship("Cliente", back_populates="pedidos")
 
     def __repr__(self) -> str:

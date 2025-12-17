@@ -1,4 +1,4 @@
-"""Produto API endpoints."""
+"""Endpoints da API de Produto."""
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -17,7 +17,7 @@ async def list_produtos(
     search: str | None = Query(None, description="Search by product name"),
     db: AsyncSession = Depends(get_db),
 ):
-    """List all produtos with pagination and optional search."""
+    """Lista todos os produtos com paginação e busca opcional."""
     service = ProdutoService(db)
     if search:
         return await service.search_produtos(search, skip=skip, limit=limit)
@@ -26,7 +26,7 @@ async def list_produtos(
 
 @router.get("/{produto_id}", response_model=ProdutoRead)
 async def get_produto(produto_id: int, db: AsyncSession = Depends(get_db)):
-    """Get a specific produto by ID."""
+    """Busca um produto específico por ID."""
     service = ProdutoService(db)
     try:
         return await service.get_produto(produto_id)
@@ -38,7 +38,7 @@ async def get_produto(produto_id: int, db: AsyncSession = Depends(get_db)):
 async def create_produto(
     produto_in: ProdutoCreate, db: AsyncSession = Depends(get_db)
 ):
-    """Create a new produto."""
+    """Cria um novo produto."""
     service = ProdutoService(db)
     try:
         return await service.create_produto(produto_in)
@@ -50,7 +50,7 @@ async def create_produto(
 async def update_produto(
     produto_id: int, produto_in: ProdutoUpdate, db: AsyncSession = Depends(get_db)
 ):
-    """Update an existing produto."""
+    """Atualiza um produto existente."""
     service = ProdutoService(db)
     try:
         return await service.update_produto(produto_id, produto_in)
@@ -60,7 +60,7 @@ async def update_produto(
 
 @router.delete("/{produto_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_produto(produto_id: int, db: AsyncSession = Depends(get_db)):
-    """Delete a produto."""
+    """Deleta um produto."""
     service = ProdutoService(db)
     try:
         await service.delete_produto(produto_id)

@@ -1,11 +1,11 @@
-"""Cliente schemas for request/response validation."""
+"""Schemas de Cliente para validação de requisição/resposta."""
 from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 
 class ClienteBase(BaseModel):
-    """Base schema for Cliente."""
+    """Schema base para Cliente."""
 
     nome: str = Field(..., min_length=1, max_length=255)
     email: EmailStr
@@ -15,13 +15,13 @@ class ClienteBase(BaseModel):
 
 
 class ClienteCreate(ClienteBase):
-    """Schema for creating a Cliente."""
+    """Schema para criar um Cliente."""
 
     pass
 
 
 class ClienteUpdate(BaseModel):
-    """Schema for updating a Cliente."""
+    """Schema para atualizar um Cliente."""
 
     nome: str | None = Field(None, min_length=1, max_length=255)
     email: EmailStr | None = None
@@ -30,7 +30,7 @@ class ClienteUpdate(BaseModel):
 
 
 class ClienteRead(ClienteBase):
-    """Schema for reading a Cliente."""
+    """Schema para ler um Cliente."""
 
     model_config = ConfigDict(from_attributes=True)
 

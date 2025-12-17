@@ -1,4 +1,4 @@
-"""Pedido schemas for request/response validation."""
+"""Schemas de Pedido para validação de requisição/resposta."""
 from datetime import datetime
 from decimal import Decimal
 
@@ -8,7 +8,7 @@ from app.models.pedido import StatusPedido
 
 
 class PedidoBase(BaseModel):
-    """Base schema for Pedido."""
+    """Schema base para Pedido."""
 
     cliente_id: int = Field(..., gt=0)
     produto_id: int = Field(..., gt=0)
@@ -16,20 +16,20 @@ class PedidoBase(BaseModel):
 
 
 class PedidoCreate(PedidoBase):
-    """Schema for creating a Pedido."""
+    """Schema para criar um Pedido."""
 
     pass
 
 
 class PedidoUpdate(BaseModel):
-    """Schema for updating a Pedido."""
+    """Schema para atualizar um Pedido."""
 
     quantidade: int | None = Field(None, gt=0)
     status: StatusPedido | None = None
 
 
 class PedidoRead(BaseModel):
-    """Schema for reading a Pedido."""
+    """Schema para ler um Pedido."""
 
     model_config = ConfigDict(from_attributes=True)
 

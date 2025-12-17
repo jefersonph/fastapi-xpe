@@ -1,1 +1,1 @@
-"""API package."""
+"""Pacote da API."""

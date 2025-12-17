@@ -1,4 +1,4 @@
-"""Cliente database model."""
+"""Modelo de banco de dados de Cliente."""
 from datetime import datetime
 from typing import TYPE_CHECKING
 
@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 
 class Cliente(Base):
-    """Cliente model."""
+    """Modelo de Cliente."""
 
     __tablename__ = "clientes"
 
@@ -30,7 +30,7 @@ class Cliente(Base):
         DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False
     )
 
-    # Relationships
+    # Relacionamentos
     pedidos: Mapped[list["Pedido"]] = relationship(
         "Pedido", back_populates="cliente", cascade="all, delete-orphan"
     )

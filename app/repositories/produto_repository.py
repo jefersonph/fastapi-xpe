@@ -1,4 +1,4 @@
-"""Produto repository for database operations."""
+"""Repositório de Produto para operações no banco de dados."""
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -7,20 +7,20 @@ from app.repositories.base_repository import BaseRepository
 
 
 class ProdutoRepository(BaseRepository[Produto]):
-    """Repository for Produto operations."""
+    """Repositório de operações para Produto."""
 
     def __init__(self, db: AsyncSession):
         super().__init__(Produto, db)
 
     async def get_by_sku(self, sku: str) -> Produto | None:
-        """Get produto by SKU."""
+        """Busca produto por SKU."""
         result = await self.db.execute(select(Produto).where(Produto.sku == sku))
         return result.scalar_one_or_none()
 
     async def search_by_name(
         self, name: str, skip: int = 0, limit: int = 100
     ) -> list[Produto]:
-        """Search produtos by name (case-insensitive)."""
+        """Busca produtos por nome (insensível a maiúsculas/minúsculas)."""
         result = await self.db.execute(
             select(Produto)
             .where(Produto.nome.ilike(f"%{name}%"))

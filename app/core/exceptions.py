@@ -1,16 +1,16 @@
-"""Custom application exceptions."""
+"""Exceções personalizadas da aplicação."""
 
 
 class BaseAppException(Exception):
-    """Base exception for all application exceptions."""
+    """Exceção base para todas as exceções da aplicação."""
 
-    def __init__(self, message: str = "An error occurred"):
+    def __init__(self, message: str = "Ocorreu um erro"):
         self.message = message
         super().__init__(self.message)
 
 
 class NotFoundException(BaseAppException):
-    """Exception raised when a resource is not found."""
+    """Exceção lançada quando um recurso não é encontrado."""
 
     def __init__(self, resource: str, identifier: str | int):
         self.message = f"{resource} with identifier '{identifier}' not found"
@@ -18,7 +18,7 @@ class NotFoundException(BaseAppException):
 
 
 class AlreadyExistsException(BaseAppException):
-    """Exception raised when trying to create a duplicate resource."""
+    """Exceção lançada ao tentar criar um recurso duplicado."""
 
     def __init__(self, resource: str, field: str, value: str):
         self.message = f"{resource} with {field} '{value}' already exists"
@@ -26,7 +26,7 @@ class AlreadyExistsException(BaseAppException):
 
 
 class ValidationException(BaseAppException):
-    """Exception raised when validation fails."""
+    """Exceção lançada quando a validação falha."""
 
     def __init__(self, message: str):
         super().__init__(message)

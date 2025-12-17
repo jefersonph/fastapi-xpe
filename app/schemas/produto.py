@@ -1,4 +1,4 @@
-"""Produto schemas for request/response validation."""
+"""Schemas de Produto para validação de requisição/resposta."""
 from datetime import datetime
 from decimal import Decimal
 
@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class ProdutoBase(BaseModel):
-    """Base schema for Produto."""
+    """Schema base para Produto."""
 
     nome: str = Field(..., min_length=1, max_length=255)
     descricao: str | None = None
@@ -16,13 +16,13 @@ class ProdutoBase(BaseModel):
 
 
 class ProdutoCreate(ProdutoBase):
-    """Schema for creating a Produto."""
+    """Schema para criar um Produto."""
 
     pass
 
 
 class ProdutoUpdate(BaseModel):
-    """Schema for updating a Produto."""
+    """Schema para atualizar um Produto."""
 
     nome: str | None = Field(None, min_length=1, max_length=255)
     descricao: str | None = None
@@ -31,7 +31,7 @@ class ProdutoUpdate(BaseModel):
 
 
 class ProdutoRead(ProdutoBase):
-    """Schema for reading a Produto."""
+    """Schema para ler um Produto."""
 
     model_config = ConfigDict(from_attributes=True)
 

@@ -1,4 +1,4 @@
-"""Pedido API endpoints."""
+"""Endpoints da API de Pedido."""
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -17,7 +17,7 @@ async def list_pedidos(
     cliente_id: int | None = Query(None, description="Filter by cliente ID"),
     db: AsyncSession = Depends(get_db),
 ):
-    """List all pedidos with pagination and optional cliente filter."""
+    """Lista todos os pedidos com paginação e filtro opcional de cliente."""
     service = PedidoService(db)
     if cliente_id:
         return await service.list_pedidos_by_cliente(cliente_id, skip=skip, limit=limit)
@@ -26,7 +26,7 @@ async def list_pedidos(
 
 @router.get("/{pedido_id}", response_model=PedidoRead)
 async def get_pedido(pedido_id: int, db: AsyncSession = Depends(get_db)):
-    """Get a specific pedido by ID."""
+    """Busca um pedido específico por ID."""
     service = PedidoService(db)
     try:
         return await service.get_pedido(pedido_id)
@@ -36,7 +36,7 @@ async def get_pedido(pedido_id: int, db: AsyncSession = Depends(get_db)):
 
 @router.post("/", response_model=PedidoRead, status_code=status.HTTP_201_CREATED)
 async def create_pedido(pedido_in: PedidoCreate, db: AsyncSession = Depends(get_db)):
-    """Create a new pedido."""
+    """Cria um novo pedido."""
     service = PedidoService(db)
     try:
         return await service.create_pedido(pedido_in)
@@ -53,7 +53,7 @@ async def create_pedido(pedido_in: PedidoCreate, db: AsyncSession = Depends(get_
 async def update_pedido(
     pedido_id: int, pedido_in: PedidoUpdate, db: AsyncSession = Depends(get_db)
 ):
-    """Update an existing pedido."""
+    """Atualiza um pedido existente."""
     service = PedidoService(db)
     try:
         return await service.update_pedido(pedido_id, pedido_in)
@@ -65,7 +65,7 @@ async def update_pedido(
 
 @router.delete("/{pedido_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_pedido(pedido_id: int, db: AsyncSession = Depends(get_db)):
-    """Delete a pedido."""
+    """Deleta um pedido."""
     service = PedidoService(db)
     try:
         await service.delete_pedido(pedido_id)

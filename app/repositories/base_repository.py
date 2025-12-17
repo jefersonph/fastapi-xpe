@@ -1,4 +1,4 @@
-"""Base repository with common CRUD operations."""
+"""Repositório base com operações CRUD comuns."""
 from typing import Any, Generic, TypeVar
 
 from sqlalchemy import select
@@ -10,24 +10,24 @@ ModelType = TypeVar("ModelType", bound=Base)
 
 
 class BaseRepository(Generic[ModelType]):
-    """Base repository with common CRUD operations."""
+    """Repositório base com operações CRUD comuns."""
 
     def __init__(self, model: type[ModelType], db: AsyncSession):
         self.model = model
         self.db = db
 
     async def get_by_id(self, id: int) -> ModelType | None:
-        """Get a single record by ID."""
+        """Busca um registro por ID."""
         result = await self.db.execute(select(self.model).where(self.model.id == id))
         return result.scalar_one_or_none()
 
     async def get_all(self, skip: int = 0, limit: int = 100) -> list[ModelType]:
-        """Get all records with pagination."""
+        """Busca todos os registros com paginação."""
         result = await self.db.execute(select(self.model).offset(skip).limit(limit))
         return list(result.scalars().all())
 
     async def create(self, obj_in: dict[str, Any]) -> ModelType:
-        """Create a new record."""
+        """Cria um novo registro."""
         db_obj = self.model(**obj_in)
         self.db.add(db_obj)
         await self.db.flush()
@@ -35,7 +35,7 @@ class BaseRepository(Generic[ModelType]):
         return db_obj
 
     async def update(self, db_obj: ModelType, obj_in: dict[str, Any]) -> ModelType:
-        """Update an existing record."""
+        """Atualiza um registro existente."""
         for field, value in obj_in.items():
             if value is not None:
                 setattr(db_obj, field, value)
@@ -44,6 +44,6 @@ class BaseRepository(Generic[ModelType]):
         return db_obj
 
     async def delete(self, db_obj: ModelType) -> None:
-        """Delete a record."""
+        """Deleta um registro."""
         await self.db.delete(db_obj)
         await self.db.flush()

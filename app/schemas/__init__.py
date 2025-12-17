@@ -1,4 +1,4 @@
-"""Request and response schemas."""
+"""Schemas de requisição e resposta."""
 from app.schemas.cliente import ClienteCreate, ClienteRead, ClienteUpdate
 from app.schemas.pedido import PedidoCreate, PedidoRead, PedidoUpdate
 from app.schemas.produto import ProdutoCreate, ProdutoRead, ProdutoUpdate

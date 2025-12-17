@@ -1,4 +1,4 @@
-"""Database configuration and session management."""
+"""Configuração do banco de dados e gerenciamento de sessão."""
 from typing import AsyncGenerator
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
@@ -6,7 +6,7 @@ from sqlalchemy.orm import DeclarativeBase
 
 from app.core.config import settings
 
-# Create async engine
+# Cria engine async
 engine = create_async_engine(
     settings.DATABASE_URL,
     echo=settings.DEBUG,
@@ -14,7 +14,7 @@ engine = create_async_engine(
     connect_args={"check_same_thread": False} if "sqlite" in settings.DATABASE_URL else {},
 )
 
-# Create async session factory
+# Cria fábrica de sessão async
 AsyncSessionLocal = async_sessionmaker(
     engine,
     class_=AsyncSession,
@@ -25,13 +25,13 @@ AsyncSessionLocal = async_sessionmaker(
 
 
 class Base(DeclarativeBase):
-    """Base class for all database models."""
+    """Classe base para todos os modelos do banco de dados."""
 
     pass
 
 
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
-    """Dependency for getting database session."""
+    """Dependência para obter sessão do banco de dados."""
     async with AsyncSessionLocal() as session:
         try:
             yield session

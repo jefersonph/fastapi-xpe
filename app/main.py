@@ -27,11 +27,11 @@ app.include_router(pedidos.router, prefix=f"{settings.API_V1_PREFIX}/pedidos", t
 
 @app.get("/")
 async def root():
-    """Health check endpoint"""
-    return {"message": "FastAPI XPE API is running", "version": settings.APP_VERSION}
+    """Endpoint de verificação de saúde"""
+    return {"message": "FastAPI XPE API em execução", "version": settings.APP_VERSION}
 
 
 @app.get("/health")
 async def health_check():
-    """Health check endpoint"""
-    return {"status": "healthy"}
+    """Endpoint de verificação de saúde"""
+    return {"status": "OK"}

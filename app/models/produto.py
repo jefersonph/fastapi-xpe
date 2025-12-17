@@ -1,4 +1,4 @@
-"""Produto database model."""
+"""Modelo de banco de dados de Produto."""
 from datetime import datetime
 from decimal import Decimal
 
@@ -9,7 +9,7 @@ from app.core.database import Base
 
 
 class Produto(Base):
-    """Produto model."""
+    """Modelo de Produto."""
 
     __tablename__ = "produtos"
 
