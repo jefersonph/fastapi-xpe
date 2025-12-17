@@ -1,0 +1,73 @@
+"""Pedido API endpoints."""
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.core.database import get_db
+from app.core.exceptions import NotFoundException, ValidationException
+from app.schemas.pedido import PedidoCreate, PedidoRead, PedidoUpdate
+from app.services.pedido_service import PedidoService
+
+router = APIRouter()
+
+
+@router.get("/", response_model=list[PedidoRead])
+async def list_pedidos(
+    skip: int = Query(0, ge=0),
+    limit: int = Query(100, ge=1, le=100),
+    cliente_id: int | None = Query(None, description="Filter by cliente ID"),
+    db: AsyncSession = Depends(get_db),
+):
+    """List all pedidos with pagination and optional cliente filter."""
+    service = PedidoService(db)
+    if cliente_id:
+        return await service.list_pedidos_by_cliente(cliente_id, skip=skip, limit=limit)
+    return await service.list_pedidos(skip=skip, limit=limit)
+
+
+@router.get("/{pedido_id}", response_model=PedidoRead)
+async def get_pedido(pedido_id: int, db: AsyncSession = Depends(get_db)):
+    """Get a specific pedido by ID."""
+    service = PedidoService(db)
+    try:
+        return await service.get_pedido(pedido_id)
+    except NotFoundException as e:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=e.message)
+
+
+@router.post("/", response_model=PedidoRead, status_code=status.HTTP_201_CREATED)
+async def create_pedido(pedido_in: PedidoCreate, db: AsyncSession = Depends(get_db)):
+    """Create a new pedido."""
+    service = PedidoService(db)
+    try:
+        return await service.create_pedido(pedido_in)
+    except (NotFoundException, ValidationException) as e:
+        status_code = (
+            status.HTTP_404_NOT_FOUND
+            if isinstance(e, NotFoundException)
+            else status.HTTP_400_BAD_REQUEST
+        )
+        raise HTTPException(status_code=status_code, detail=e.message)
+
+
+@router.put("/{pedido_id}", response_model=PedidoRead)
+async def update_pedido(
+    pedido_id: int, pedido_in: PedidoUpdate, db: AsyncSession = Depends(get_db)
+):
+    """Update an existing pedido."""
+    service = PedidoService(db)
+    try:
+        return await service.update_pedido(pedido_id, pedido_in)
+    except NotFoundException as e:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=e.message)
+    except ValidationException as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=e.message)
+
+
+@router.delete("/{pedido_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_pedido(pedido_id: int, db: AsyncSession = Depends(get_db)):
+    """Delete a pedido."""
+    service = PedidoService(db)
+    try:
+        await service.delete_pedido(pedido_id)
+    except NotFoundException as e:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=e.message)

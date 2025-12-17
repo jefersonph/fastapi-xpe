@@ -1,0 +1,116 @@
+"""Pedido business logic service."""
+from datetime import datetime
+from decimal import Decimal
+
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.core.exceptions import NotFoundException, ValidationException
+from app.models.pedido import Pedido, StatusPedido
+from app.repositories.pedido_repository import PedidoRepository
+from app.repositories.produto_repository import ProdutoRepository
+from app.schemas.pedido import PedidoCreate, PedidoUpdate
+
+
+class PedidoService:
+    """Service for Pedido business logic."""
+
+    def __init__(self, db: AsyncSession):
+        self.repository = PedidoRepository(db)
+        self.produto_repository = ProdutoRepository(db)
+
+    async def get_pedido(self, pedido_id: int) -> Pedido:
+        """Get pedido by ID."""
+        pedido = await self.repository.get_by_id(pedido_id)
+        if not pedido:
+            raise NotFoundException("Pedido", pedido_id)
+        return pedido
+
+    async def list_pedidos(self, skip: int = 0, limit: int = 100) -> list[Pedido]:
+        """List all pedidos with pagination."""
+        return await self.repository.get_all(skip=skip, limit=limit)
+
+    async def list_pedidos_by_cliente(
+        self, cliente_id: int, skip: int = 0, limit: int = 100
+    ) -> list[Pedido]:
+        """List pedidos for a specific cliente."""
+        return await self.repository.get_by_cliente(cliente_id, skip=skip, limit=limit)
+
+    async def create_pedido(self, pedido_in: PedidoCreate) -> Pedido:
+        """Create a new pedido."""
+        # Get produto to verify existence and get price
+        produto = await self.produto_repository.get_by_id(pedido_in.produto_id)
+        if not produto:
+            raise NotFoundException("Produto", pedido_in.produto_id)
+
+        # Verify stock availability
+        if produto.estoque < pedido_in.quantidade:
+            raise ValidationException(
+                f"Estoque insuficiente. Disponível: {produto.estoque}"
+            )
+
+        # Calculate total
+        preco_unitario = Decimal(str(produto.preco))
+        total = preco_unitario * pedido_in.quantidade
+
+        # Generate unique order number
+        timestamp = datetime.utcnow().strftime("%Y%m%d%H%M%S")
+        numero = f"PED-{timestamp}"
+
+        # Create pedido
+        pedido_data = {
+            **pedido_in.model_dump(),
+            "numero": numero,
+            "preco_unitario": preco_unitario,
+            "total": total,
+            "status": StatusPedido.PENDENTE,
+        }
+
+        pedido = await self.repository.create(pedido_data)
+
+        # Update product stock
+        produto.estoque -= pedido_in.quantidade
+
+        return pedido
+
+    async def update_pedido(self, pedido_id: int, pedido_in: PedidoUpdate) -> Pedido:
+        """Update an existing pedido."""
+        pedido = await self.get_pedido(pedido_id)
+
+        # If quantidade is being updated, recalculate total
+        if pedido_in.quantidade and pedido_in.quantidade != pedido.quantidade:
+            quantidade_diff = pedido_in.quantidade - pedido.quantidade
+
+            # Verify stock availability for increase
+            if quantidade_diff > 0:
+                produto = await self.produto_repository.get_by_id(pedido.produto_id)
+                if not produto or produto.estoque < quantidade_diff:
+                    raise ValidationException("Estoque insuficiente para o aumento")
+
+                produto.estoque -= quantidade_diff
+            else:
+                # Return stock for decrease
+                produto = await self.produto_repository.get_by_id(pedido.produto_id)
+                if produto:
+                    produto.estoque += abs(quantidade_diff)
+
+            # Recalculate total
+            total = pedido.preco_unitario * pedido_in.quantidade
+            update_data = {
+                **pedido_in.model_dump(exclude_unset=True),
+                "total": total,
+            }
+        else:
+            update_data = pedido_in.model_dump(exclude_unset=True)
+
+        return await self.repository.update(pedido, update_data)
+
+    async def delete_pedido(self, pedido_id: int) -> None:
+        """Delete a pedido and return stock."""
+        pedido = await self.get_pedido(pedido_id)
+
+        # Return stock
+        produto = await self.produto_repository.get_by_id(pedido.produto_id)
+        if produto:
+            produto.estoque += pedido.quantidade
+
+        await self.repository.delete(pedido)
