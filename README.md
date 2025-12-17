@@ -31,6 +31,8 @@ Request → Router (API) → Service (Business Logic) → Repository (Data Acces
             Schema (Validation)
 ```
 
+> 📐 **Documentação Arquitetural Completa**: Consulte o [Modelo C4](docs/c4-model.md) para diagramas detalhados de contexto, contêineres, componentes e fluxos de dados.
+
 ## 📋 Padrões e Design Patterns
 
 - **Repository Pattern**: Abstração da camada de dados
