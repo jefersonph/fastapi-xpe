@@ -127,7 +127,7 @@ docker compose -f docker-compose.dev.yaml up
 docker compose -f docker-compose.dev.yaml up -d
 
 # Ver logs em tempo real
-docker compose -f docker-compose.dev.yal logs -f api
+docker compose -f docker-compose.dev.yaml logs -f api
 ```
 
 ### Acessar a Aplicação
