@@ -53,3 +53,15 @@ class ProdutoService:
         """Deleta um produto."""
         produto = await self.get_produto(produto_id)
         await self.repository.delete(produto)
+
+    async def count_produtos(self) -> int:
+        """Retorna o número total de produtos."""
+        return await self.repository.count()
+
+    async def get_all_produtos(self) -> list[Produto]:
+        """Retorna todos os produtos sem paginação."""
+        return await self.repository.get_all_without_pagination()
+
+    async def search_by_name(self, nome: str) -> list[Produto]:
+        """Busca produtos por nome sem paginação."""
+        return await self.repository.get_by_name(nome)
