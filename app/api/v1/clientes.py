@@ -65,3 +65,28 @@ async def delete_cliente(cliente_id: int, db: AsyncSession = Depends(get_db)):
         await service.delete_cliente(cliente_id)
     except NotFoundException as e:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=e.message)
+
+
+@router.get("/count", response_model=dict[str, int])
+async def count_clientes(db: AsyncSession = Depends(get_db)):
+    """Retorna o número total de clientes cadastrados."""
+    service = ClienteService(db)
+    total = await service.count_clientes()
+    return {"total": total}
+
+
+@router.get("/all", response_model=list[ClienteRead])
+async def get_all_clientes(db: AsyncSession = Depends(get_db)):
+    """Retorna todos os clientes sem paginação."""
+    service = ClienteService(db)
+    return await service.get_all_clientes()
+
+
+@router.get("/search/name", response_model=list[ClienteRead])
+async def search_clientes_by_name(
+    nome: str = Query(..., min_length=1, description="Nome do cliente para busca"),
+    db: AsyncSession = Depends(get_db),
+):
+    """Busca clientes por nome (busca parcial, case-insensitive)."""
+    service = ClienteService(db)
+    return await service.search_by_name(nome)

@@ -58,3 +58,15 @@ class ClienteService:
         """Deleta um cliente."""
         cliente = await self.get_cliente(cliente_id)
         await self.repository.delete(cliente)
+
+    async def count_clientes(self) -> int:
+        """Retorna o número total de clientes."""
+        return await self.repository.count()
+
+    async def get_all_clientes(self) -> list[Cliente]:
+        """Retorna todos os clientes sem paginação."""
+        return await self.repository.get_all_without_pagination()
+
+    async def search_by_name(self, nome: str) -> list[Cliente]:
+        """Busca clientes por nome."""
+        return await self.repository.get_by_name(nome)
