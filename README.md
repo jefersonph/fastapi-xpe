@@ -119,25 +119,43 @@ Após iniciar com Docker, acesse:
 ## 🔍 Endpoints Principais
 
 ### Clientes
-- `GET /api/v1/clientes` - Listar clientes
-- `GET /api/v1/clientes/{id}` - Buscar cliente
+- `GET /api/v1/clientes` - Listar clientes (com paginação)
+- `GET /api/v1/clientes/count` - Retorna o total de clientes cadastrados
+- `GET /api/v1/clientes/all` - Listar todos os clientes (sem paginação)
+- `GET /api/v1/clientes/search/name?nome={nome}` - Buscar clientes por nome
+- `GET /api/v1/clientes/{id}` - Buscar cliente por ID
 - `POST /api/v1/clientes` - Criar cliente
 - `PUT /api/v1/clientes/{id}` - Atualizar cliente
 - `DELETE /api/v1/clientes/{id}` - Deletar cliente
 
 ### Produtos
-- `GET /api/v1/produtos` - Listar produtos
-- `GET /api/v1/produtos/{id}` - Buscar produto
+- `GET /api/v1/produtos` - Listar produtos (com paginação)
+- `GET /api/v1/produtos/count` - Retorna o total de produtos cadastrados
+- `GET /api/v1/produtos/all` - Listar todos os produtos (sem paginação)
+- `GET /api/v1/produtos/search/name?nome={nome}` - Buscar produtos por nome
+- `GET /api/v1/produtos/{id}` - Buscar produto por ID
 - `POST /api/v1/produtos` - Criar produto
 - `PUT /api/v1/produtos/{id}` - Atualizar produto
 - `DELETE /api/v1/produtos/{id}` - Deletar produto
 
 ### Pedidos
-- `GET /api/v1/pedidos` - Listar pedidos
-- `GET /api/v1/pedidos/{id}` - Buscar pedido
+- `GET /api/v1/pedidos` - Listar pedidos (com paginação)
+- `GET /api/v1/pedidos/count` - Retorna o total de pedidos cadastrados
+- `GET /api/v1/pedidos/all` - Listar todos os pedidos (sem paginação)
+- `GET /api/v1/pedidos/search/cliente/{cliente_id}` - Buscar pedidos por cliente
+- `GET /api/v1/pedidos/search/status/{status}` - Buscar pedidos por status
+- `GET /api/v1/pedidos/{id}` - Buscar pedido por ID
 - `POST /api/v1/pedidos` - Criar pedido
 - `PUT /api/v1/pedidos/{id}` - Atualizar pedido
 - `DELETE /api/v1/pedidos/{id}` - Deletar pedido
+
+#### Status de Pedidos Disponíveis
+- `pendente` - Pedido criado, aguardando confirmação
+- `confirmado` - Pedido confirmado pelo sistema
+- `em_processamento` - Pedido sendo preparado
+- `enviado` - Pedido em transporte
+- `entregue` - Pedido entregue ao cliente
+- `cancelado` - Pedido cancelado
 
 ## 📝 Estrutura de Dados
 

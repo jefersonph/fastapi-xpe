@@ -1,5 +1,5 @@
 """Repositório de Pedido para operações no banco de dados."""
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -54,5 +54,35 @@ class PedidoRepository(BaseRepository[Pedido]):
             .where(Pedido.status == status)
             .offset(skip)
             .limit(limit)
+        )
+        return list(result.scalars().all())
+
+    async def count(self) -> int:
+        """Retorna o número total de pedidos."""
+        result = await self.db.execute(select(func.count(Pedido.id)))
+        return result.scalar_one()
+
+    async def get_all_without_pagination(self) -> list[Pedido]:
+        """Busca todos os pedidos sem paginação."""
+        result = await self.db.execute(
+            select(Pedido).options(selectinload(Pedido.cliente))
+        )
+        return list(result.scalars().all())
+
+    async def get_by_cliente_without_pagination(self, cliente_id: int) -> list[Pedido]:
+        """Busca todos os pedidos de um cliente sem paginação."""
+        result = await self.db.execute(
+            select(Pedido)
+            .options(selectinload(Pedido.cliente))
+            .where(Pedido.cliente_id == cliente_id)
+        )
+        return list(result.scalars().all())
+
+    async def get_by_status_without_pagination(self, status: StatusPedido) -> list[Pedido]:
+        """Busca pedidos por status sem paginação."""
+        result = await self.db.execute(
+            select(Pedido)
+            .options(selectinload(Pedido.cliente))
+            .where(Pedido.status == status)
         )
         return list(result.scalars().all())

@@ -4,6 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
 from app.core.exceptions import NotFoundException, ValidationException
+from app.models.pedido import StatusPedido
 from app.schemas.pedido import PedidoCreate, PedidoRead, PedidoUpdate
 from app.services.pedido_service import PedidoService
 
@@ -71,3 +72,38 @@ async def delete_pedido(pedido_id: int, db: AsyncSession = Depends(get_db)):
         await service.delete_pedido(pedido_id)
     except NotFoundException as e:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=e.message)
+
+
+@router.get("/count", response_model=dict[str, int])
+async def count_pedidos(db: AsyncSession = Depends(get_db)):
+    """Retorna o número total de pedidos cadastrados."""
+    service = PedidoService(db)
+    total = await service.count_pedidos()
+    return {"total": total}
+
+
+@router.get("/all", response_model=list[PedidoRead])
+async def get_all_pedidos(db: AsyncSession = Depends(get_db)):
+    """Retorna todos os pedidos sem paginação."""
+    service = PedidoService(db)
+    return await service.get_all_pedidos()
+
+
+@router.get("/search/cliente/{cliente_id}", response_model=list[PedidoRead])
+async def search_pedidos_by_cliente(
+    cliente_id: int,
+    db: AsyncSession = Depends(get_db),
+):
+    """Busca todos os pedidos de um cliente específico sem paginação."""
+    service = PedidoService(db)
+    return await service.search_by_cliente(cliente_id)
+
+
+@router.get("/search/status/{status}", response_model=list[PedidoRead])
+async def search_pedidos_by_status(
+    status: StatusPedido,
+    db: AsyncSession = Depends(get_db),
+):
+    """Busca pedidos por status sem paginação."""
+    service = PedidoService(db)
+    return await service.search_by_status(status)

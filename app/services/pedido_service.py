@@ -114,3 +114,19 @@ class PedidoService:
             produto.estoque += pedido.quantidade
 
         await self.repository.delete(pedido)
+
+    async def count_pedidos(self) -> int:
+        """Retorna o número total de pedidos."""
+        return await self.repository.count()
+
+    async def get_all_pedidos(self) -> list[Pedido]:
+        """Retorna todos os pedidos sem paginação."""
+        return await self.repository.get_all_without_pagination()
+
+    async def search_by_cliente(self, cliente_id: int) -> list[Pedido]:
+        """Busca todos os pedidos de um cliente sem paginação."""
+        return await self.repository.get_by_cliente_without_pagination(cliente_id)
+
+    async def search_by_status(self, status: StatusPedido) -> list[Pedido]:
+        """Busca pedidos por status sem paginação."""
+        return await self.repository.get_by_status_without_pagination(status)
