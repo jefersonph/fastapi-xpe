@@ -24,6 +24,31 @@ async def list_produtos(
     return await service.list_produtos(skip=skip, limit=limit)
 
 
+@router.get("/count", response_model=dict[str, int])
+async def count_produtos(db: AsyncSession = Depends(get_db)):
+    """Retorna o número total de produtos cadastrados."""
+    service = ProdutoService(db)
+    total = await service.count_produtos()
+    return {"total": total}
+
+
+@router.get("/all", response_model=list[ProdutoRead])
+async def get_all_produtos(db: AsyncSession = Depends(get_db)):
+    """Retorna todos os produtos sem paginação."""
+    service = ProdutoService(db)
+    return await service.get_all_produtos()
+
+
+@router.get("/search/name", response_model=list[ProdutoRead])
+async def search_produtos_by_name(
+    nome: str = Query(..., min_length=1, description="Nome do produto para busca"),
+    db: AsyncSession = Depends(get_db),
+):
+    """Busca produtos por nome (busca parcial, case-insensitive) sem paginação."""
+    service = ProdutoService(db)
+    return await service.search_by_name(nome)
+
+
 @router.get("/{produto_id}", response_model=ProdutoRead)
 async def get_produto(produto_id: int, db: AsyncSession = Depends(get_db)):
     """Busca um produto específico por ID."""
@@ -66,28 +91,3 @@ async def delete_produto(produto_id: int, db: AsyncSession = Depends(get_db)):
         await service.delete_produto(produto_id)
     except NotFoundException as e:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=e.message)
-
-
-@router.get("/count", response_model=dict[str, int])
-async def count_produtos(db: AsyncSession = Depends(get_db)):
-    """Retorna o número total de produtos cadastrados."""
-    service = ProdutoService(db)
-    total = await service.count_produtos()
-    return {"total": total}
-
-
-@router.get("/all", response_model=list[ProdutoRead])
-async def get_all_produtos(db: AsyncSession = Depends(get_db)):
-    """Retorna todos os produtos sem paginação."""
-    service = ProdutoService(db)
-    return await service.get_all_produtos()
-
-
-@router.get("/search/name", response_model=list[ProdutoRead])
-async def search_produtos_by_name(
-    nome: str = Query(..., min_length=1, description="Nome do produto para busca"),
-    db: AsyncSession = Depends(get_db),
-):
-    """Busca produtos por nome (busca parcial, case-insensitive) sem paginação."""
-    service = ProdutoService(db)
-    return await service.search_by_name(nome)

@@ -87,6 +87,32 @@ uv run fastapi dev app/main.py
 
 A API estará disponível em `http://localhost:8000`
 
+## 🧪 Testes
+
+### Testar Rotas com Script Python
+
+O projeto inclui um script para testar todas as rotas da API automaticamente:
+
+```bash
+# Certifique-se de que a API está rodando primeiro
+uv run fastapi dev app/main.py
+
+# Em outro terminal, execute o script de testes
+uv run python tests/test_api.py
+```
+
+O script irá:
+- ✅ Testar todas as rotas de clientes
+- ✅ Testar todas as rotas de produtos
+- ✅ Testar todas as rotas de pedidos
+- ✅ Criar dados de teste
+- ✅ Verificar status codes
+- ✅ Limpar dados após os testes
+
+### Documentação Interativa (Swagger)
+
+Acesse `http://localhost:8000/docs` para testar as rotas manualmente via interface Swagger UI.
+
 ## 🐳 Docker
 
 ### Executar com Docker Compose (Recomendado)
