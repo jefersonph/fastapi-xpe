@@ -405,14 +405,6 @@ fastapi-xpe/
 
 ---
 
-## 📖 Recursos Adicionais
-
-- [C4 Model](https://c4model.com/) - Documentação oficial
-- [FastAPI Architecture](https://fastapi.tiangolo.com/tutorial/) - Boas práticas
-- [Repository Pattern](https://martinfowler.com/eaaCatalog/repository.html) - Martin Fowler
-
----
-
 **Versão**: 1.0  
 **Última Atualização**: Dezembro 2025  
 **Autor**: Time de Desenvolvimento FastAPI XPE
