@@ -405,6 +405,6 @@ fastapi-xpe/
 
 ---
 
-**Versão**: 1.0  
+**Versão**: 1.1 
 **Última Atualização**: Dezembro 2025  
 **Autor**: Time de Desenvolvimento FastAPI XPE
